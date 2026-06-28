@@ -1,0 +1,65 @@
+# ============================================================
+#  Knowledge Brain - .gitignore
+#  Excludes personal data, secrets, internal notes, and the
+#  local environment. Only publishable source is tracked.
+#  NOTE: git does not support trailing inline comments on
+#  pattern lines - keep every comment on its own line.
+# ============================================================
+
+# --- Personal & sensitive data ---
+# downloaded documents, PageIndex trees, ChromaDB store
+data/
+# per-document processing logs (personal file names)
+logs/
+# Google OAuth client
+credentials.json
+# Google OAuth token
+token.json
+# API keys and secrets
+.env
+# serialized corpus prompt (contains personal data)
+experiments/_r1_prompt_test.txt
+
+# --- Virtual environments & Python artifacts ---
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+# Note: the PageIndex interpreter lives OUTSIDE the repo at C:\kbpi\
+# (absolute path, not ignorable here). Create it manually - see README "Setup".
+
+# --- Internal project notes (not for the public) ---
+# internal roadmap + session log
+PROJECT.md
+# full eval report: contains real name + verbatim excerpts from personal documents
+# (the sanitized public version EVAL_REPORT.md IS tracked)
+EVAL_REPORT.full.md
+# internal analysis
+MODIFICHE_FRONTEND.md
+# internal review notes
+REVIEW_STEP7.md
+# presentations
+*.pptx
+
+# --- Experiments: exclude personal data & the cloned package, keep the scripts ---
+# cloned PageIndex repo - reinstall from source when cloning
+experiments/pageindex/
+# eval outputs with personal document content
+experiments/results/
+# personal test documents
+experiments/test_docs/
+# real Drive IDs for the eval (local override of the placeholders in eval_compare.py)
+experiments/doc_ids.local.json
+experiments/eval_pi.json
+experiments/eval_rag.json
+experiments/eval_judgments.json
+smoke_result_*.json
+
+# --- Local tooling ---
+.claude/
+
+# --- OS & misc ---
+*.log
+.DS_Store
+Thumbs.db
